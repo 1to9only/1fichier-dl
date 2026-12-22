@@ -10,8 +10,8 @@ import urllib3
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
 FIRST_RUN = True
-SOCKS5_PROXY_TXT_API = 'https://raw.githubusercontent.com/leinad4mind/1fichier-dl/main/socks5_proxy_list.txt'
-HTTPS_PROXY_TXT_API = 'https://raw.githubusercontent.com/leinad4mind/1fichier-dl/main/https_proxy_list.txt'
+#SOCKS5_PROXY_TXT_API = 'https://raw.githubusercontent.com/leinad4mind/1fichier-dl/main/socks5_proxy_list.txt'
+#HTTPS_PROXY_TXT_API = 'https://raw.githubusercontent.com/leinad4mind/1fichier-dl/main/https_proxy_list.txt'
 PLATFORM = os.name
 
 
@@ -68,7 +68,11 @@ def process_proxy_list(proxy_list, proxy_type):
 def get_all_proxies():
     all_proxies = []
 
-    socks5_proxy_list = get_proxies_from_api(SOCKS5_PROXY_TXT_API) or []
+#   socks5_proxy_list = get_proxies_from_api(SOCKS5_PROXY_TXT_API) or []
+    socks5_proxy_list = [
+        'https://raw.githubusercontent.com/NikolaiT/free-proxy-list/refs/heads/main/proxies/socks5_working.txt',
+        'https://raw.githubusercontent.com/stormsia/proxy-list/main/socks5.txt'
+    ]
     try:
         with open('socks5_proxy_list.txt', 'r') as f:               # use local file if it exists
             for line in f:
@@ -76,11 +80,19 @@ def get_all_proxies():
     except FileNotFoundError:
         logging.warning('socks5_proxy_list.txt not found. Skipping local socks5 proxies.')
 
-    logging.info('socks5_proxy_list: '+ str(len( socks5_proxy_list)))
+    logging.info('socks5_proxy_list: '+ str( socks5_proxy_list))
+    logging.info('socks5_proxy_list: '+ str( len( socks5_proxy_list)))
     all_proxies.extend(process_proxy_list(socks5_proxy_list, 'socks5'))
     logging.info('number of all_proxies available: ' + str(len(all_proxies)))
 
-    https_proxy_list = get_proxies_from_api(HTTPS_PROXY_TXT_API) or []
+#   https_proxy_list = get_proxies_from_api(HTTPS_PROXY_TXT_API) or []
+    https_proxy_list = [
+        'https://raw.githubusercontent.com/claude89757/free_https_proxies/refs/heads/main/https_proxies.txt',
+        'https://raw.githubusercontent.com/gfpcom/free-proxy-list/main/list/https.txt',
+        'https://raw.githubusercontent.com/NikolaiT/free-proxy-list/refs/heads/main/proxies/https_working.txt',
+        'https://raw.githubusercontent.com/roosterkid/openproxylist/refs/heads/main/HTTPS_RAW.txt',
+        'https://raw.githubusercontent.com/stormsia/proxy-list/main/http.txt'
+    ]
     try:
         with open('https_proxy_list.txt', 'r') as f:
             for line in f:
@@ -88,7 +100,8 @@ def get_all_proxies():
     except FileNotFoundError:
         logging.warning('https_proxy_list.txt not found. Skipping local https proxies.')
 
-    logging.info('https_proxy_list: '+ str(len(https_proxy_list)))
+    logging.info('https_proxy_list: '+ str( https_proxy_list))
+    logging.info('https_proxy_list: '+ str( len( https_proxy_list)))
     all_proxies.extend(process_proxy_list(https_proxy_list, 'http'))
     logging.info('number of all_proxies available: ' + str(len(all_proxies)))
 
