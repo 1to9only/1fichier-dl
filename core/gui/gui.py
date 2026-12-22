@@ -373,7 +373,7 @@ class GuiBehavior:
 class Gui:
     def __init__(self):
         # Init GuiBehavior()
-        self.app_name = '1Fichier Downloader v2.3.0'
+        self.app_name = '1Fichier Downloader v2.4.0'
         self.font = None
 
         # Create App
